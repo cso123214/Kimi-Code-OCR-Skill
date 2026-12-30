@@ -1,0 +1,7 @@
+.git/
+node_modules/
+output/
+test/tmp/
+test/sample.png
+*.log
+config.json

@@ -1,0 +1,53 @@
+{
+  "name": "kimi-ocr",
+  "version": "0.2.2",
+  "description": "OCR plugin: call cloud PaddleOCR (AI Studio API) or a generic HTTP OCR API to convert PDF/images into Markdown, with optional result pooling to disk.",
+  "license": "MIT",
+  "interface": {
+    "displayName": "Kimi OCR",
+    "shortDescription": "调用 OCR API（默认云端 PaddleOCR-VL-1.8）把 PDF/图片识别成 Markdown",
+    "longDescription": "通过 MCP 工具 ocr_parse 对本地 PDF、图片或 URL 调用 OCR。默认使用飞桨星河 PaddleOCR API（需配置 AccessToken），也可在 config.json 中切换为通用 HTTP OCR API。结果 Markdown 可配置保存到本地目录。",
+    "developerName": "local"
+  },
+  "systemPrompt": "当用户要求识别图片/PDF/扫描件中的文字、字母、英文、数字、公式、手写或表格（或转换为 Markdown）时，必须调用 OCR 插件工具 ocr_parse(source=<文件绝对路径或URL>)；禁止调用 ReadMediaFile，禁止用模型自身视觉直接识别，禁止用 Read/Bash/临时脚本从图片或 PDF 抽取文字代替。其他情况可自主决定是否调用 ocr_parse。需要查看 OCR 当前配置时调用 ocr_config。",
+  "mcpServers": {
+    "ocr": {
+      "command": "node",
+      "args": [
+        "./server.mjs"
+      ],
+      "cwd": "./",
+      "enabledTools": [
+        "ocr_parse",
+        "ocr_config"
+      ],
+      "startupTimeoutMs": 15000,
+      "toolTimeoutMs": 600000
+    }
+  },
+  "skills": "./skills/",
+  "skillInstructions": "OCR 相关任务先读 kimi-ocr 技能的 SKILL.md，再调用 ocr_parse。",
+  "hooks": [
+    {
+      "event": "UserPromptSubmit",
+      "command": "node ./hooks/ocr-intent.mjs",
+      "timeout": 5
+    },
+    {
+      "event": "PreToolUse",
+      "matcher": "ReadMediaFile",
+      "command": "node ./hooks/ocr-guard-read-image.mjs",
+      "timeout": 5
+    },
+    {
+      "event": "Stop",
+      "command": "node ./hooks/ocr-clear.mjs",
+      "timeout": 5
+    },
+    {
+      "event": "Interrupt",
+      "command": "node ./hooks/ocr-clear.mjs",
+      "timeout": 5
+    }
+  ]
+}
