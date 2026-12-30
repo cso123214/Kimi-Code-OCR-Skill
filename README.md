@@ -8,6 +8,8 @@ Kimi Code 插件：调用 **PaddleOCR-VL-1.8** 云端 API，把本地 PDF / 图�
 - 提供设置页内填写 AccessToken 的输入框（需执行一次 `ui-install.mjs`）
 - 对话中提到「识别图中的文字 / 识别 PDF 中的表格 / 手写体识别」等意图时，自动强制调用 OCR 插件，而不是让模型用视觉直读
 
+📦 发布包下载：[Releases](https://github.com/cso123214/Kimi-Code-OCR-Skill/releases)（zip 附件可直接粘贴到「安装自定义插件」）
+
 ## 环境要求
 
 - Kimi Code 桌面版（Windows / macOS / Linux）
